@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KU MarketPlace- Your Online Shopping Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Custom CSS for animations and transitions */
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-input:focus {
+        border-color: #ee0c0c;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+      }
+
+      .nav-link:hover {
+        color: #ee0c0c;
+      }
+
+      .nav-link::after {
+        content: "";
+        display: block;
+        width: 0;
+        height: 2px;
+        background: #ee0c0c;
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-2">
+          <img
+            src="images/download.jpg"
+            alt=""
+            style="height: 50px"
+            style="height: 50px"
+          />
+          <a href="#" class="text-2xl font-bold text-red-600">KU MarketPlace</a>
+        </div>
+
+        <div class="hidden md:flex space-x-8">
+          <a
+            href="#"
+            class="nav-link text-gray-700 hover:text-red-600 transition duration-300"
+            onclick="showHome()"
+            >Home</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-700 hover:text-red-600 transition duration-300"
+            onclick="showProducts()"
+            >Products</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-700 hover:text-red-600 transition duration-300"
+            onclick="showAbout()"
+            >About</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-700 hover:text-red-600 transition duration-300"
+            onclick="showReport()"
+            >Report</a
+          >
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <a
+            href="#"
+            class="text-gray-700 hover:text-red-600"
+            onclick="showCart()"
+          >
+            <i class="fas fa-shopping-cart text-xl"></i>
+            <span
+              class="cart-count bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center absolute -mt-2 -mr-2"
+              >0</span
+            >
+          </a>
+          <button
+            id="authBtn"
+            class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-300"
+            onclick="showAuthModal()"
+          >
+            Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white py-2 px-4 shadow-lg"
+      >
+        <a
+          href="#"
+          class="block py-2 text-gray-700 hover:text-red-600"
+          onclick="showHome()"
+          >Home</a
+        >
+        <a
+          href="#"
+          class="block py-2 text-gray-700 hover:text-red-600"
+          onclick="showProducts()"
+          >Products</a
+        >
+        <a
+          href="#"
+          class="block py-2 text-gray-700 hover:text-red-600"
+          onclick="showAbout()"
+          >About</a
+        >
+        <a
+          href="#"
+          class="block py-2 text-gray-700 hover:text-red-600"
+          onclick="showReport()"
+          >Report</a
+        >
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+      <!-- Home Section (Default) -->
+      <section id="home" class="fade-in">
+        <div
+          class="bg-gradient-to-r from-red-500 to-orange-600 rounded-xl p-8 text-white"
+        >
+          <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            Welcome to KU MarketPlace
+          </h1>
+          <p class="text-xl mb-6">
+            Discover amazing products at unbeatable prices
+          </p>
+          <button
+            class="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300"
+          >
+            Shop Now
+          </button>
+        </div>
+
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold mb-6">Featured Products</h2>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+          >
+            <!-- Product Cards -->
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/head.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Wireless Headphones</h3>
+                <p class="text-gray-600 mb-3">
+                  Premium sound quality with noise cancellation
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$65.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/smart.jpg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Smart Watch</h3>
+                <p class="text-gray-600 mb-3">
+                  Track your fitness and stay connected
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$78.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/Speaker.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Bluetooth Speaker</h3>
+                <p class="text-gray-600 mb-3">
+                  Portable with 20 hours battery life
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$95.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/charger.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Wireless Charger</h3>
+                <p class="text-gray-600 mb-3">Fast charging for all devices</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$29.90</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section id="products" class="hidden fade-in">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-2xl font-bold">All Products</h2>
+          <div class="flex space-x-2">
+            <select class="border rounded px-3 py-2">
+              <option>Categories</option>
+              <option>Electronics</option>
+              <option>Fashion</option>
+              <option>Accessories</option>
+            </select>
+            <select class="border rounded px-3 py-2">
+              <option>Sort by</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+        >
+          <!-- More Product Cards -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/Laptop backpack.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Laptop Backpack</h3>
+              <p class="text-gray-600 mb-3">
+                Water-resistant with USB charging port
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$46.50</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/note.jpg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Notebooks</h3>
+              <p class="text-gray-600 mb-3">Capture brilliance on every page</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$5.90</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/fitness.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Fitness Tracker</h3>
+              <p class="text-gray-600 mb-3">Monitor heart rate and sleep</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$59.00</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/electric toothbrush.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Electric Toothbrush</h3>
+              <p class="text-gray-600 mb-3">With 3 brushing modes</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$39.00</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/Wireless earbuds.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Wireless Earbuds</h3>
+              <p class="text-gray-600 mb-3">True wireless with charging case</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$69.00</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/Desk lamp.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Desk Lamp</h3>
+              <p class="text-gray-600 mb-3">Adjustable brightness and color</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$34.70</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/portable ssd.jpeg"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Portable SSD</h3>
+              <p class="text-gray-600 mb-3">1TB storage with fast transfer</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$129.00</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+          >
+            <img
+              src="images/clip"
+              alt="Product"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-2">Claw Hair Clip</h3>
+              <p class="text-gray-600 mb-3">Grip your look with confidence</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-red-600">$6.50</span>
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                  onclick="addToCart()"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/head.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Wireless Headphones</h3>
+                <p class="text-gray-600 mb-3">
+                  Premium sound quality with noise cancellation
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$65.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/smart.jpg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Smart Watch</h3>
+                <p class="text-gray-600 mb-3">
+                  Track your fitness and stay connected
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$78.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/Speaker.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Bluetooth Speaker</h3>
+                <p class="text-gray-600 mb-3">
+                  Portable with 20 hours battery life
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$95.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/charger.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Wireless Charger</h3>
+                <p class="text-gray-600 mb-3">Fast charging for all devices</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$29.90</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/Bag.jpg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">3in1 Leather Handbag</h3>
+                <p class="text-gray-600 mb-3">Very Durable and resistant to water</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$179.90</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/Shoe.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Trainers</h3>
+                <p class="text-gray-600 mb-3">Esplore places with style and comfort</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$89.90</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/light.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">30 inch LED light</h3>
+                <p class="text-gray-600 mb-3">Brighten up your day</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$49.00</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300"
+            >
+              <img
+                src="images/Mouse.jpeg"
+                alt="Product"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Wireless Mouse</h3>
+                <p class="text-gray-600 mb-3">Easy to use on all devices</p>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-red-600">$39.90</span>
+                  <button
+                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition duration-300"
+                    onclick="addToCart()"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+          <button
+            class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 transition duration-300"
+          >
+            Load More
+          </button>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="hidden fade-in">
+        <div class="bg-white rounded-xl shadow-md p-8">
+          <h2 class="text-3xl font-bold mb-6 text-red-600">
+            About KU MarketPlace
+          </h2>
+
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-3">Our Story</h3>
+            <p class="text-gray-700 leading-relaxed">
+              Founded on the 15th of May 2025, KU MarketPlace began with a
+              simple mission: to make online shopping easier, faster, and more
+              enjoyable for the students of Kings University. What started as a
+              small team of e-commerce enthusiasts has grown into a trusted
+              platform serving thousands of customers worldwide. We're
+              passionate about connecting people with products they love while
+              providing exceptional customer service.
+            </p>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-3">Our Values</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-indigo-50 p-4 rounded-lg">
+                <i class="fas fa-star text-red-600 text-2xl mb-3"></i>
+                <h4 class="font-semibold mb-2">Quality</h4>
+                <p class="text-gray-700">
+                  We carefully curate our product selection to ensure only the
+                  best reaches our customers.
+                </p>
+              </div>
+              <div class="bg-indigo-50 p-4 rounded-lg">
+                <i class="fas fa-bolt text-red-600 text-2xl mb-3"></i>
+                <h4 class="font-semibold mb-2">Speed</h4>
+                <p class="text-gray-700">
+                  Fast shipping and quick customer support are at the heart of
+                  our service.
+                </p>
+              </div>
+              <div class="bg-indigo-50 p-4 rounded-lg">
+                <i class="fas fa-heart text-red-600 text-2xl mb-3"></i>
+                <h4 class="font-semibold mb-2">Customer First</h4>
+                <p class="text-gray-700">
+                  Your satisfaction is our top priority in every decision we
+                  make.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-3">Meet the Team</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="text-center">
+                <img
+                  src="images/null.png"
+                  alt="Team Member"
+                  class="w-24 h-24 rounded-full mx-auto mb-3"
+                />
+                <h4 class="font-semibold">Oluwasegun Daniel</h4>
+                <p class="text-gray-600 text-sm">CEO & Founder</p>
+              </div>
+              <div class="text-center">
+                <img
+                  src="images/null.png"
+                  alt="Team Member"
+                  class="w-24 h-24 rounded-full mx-auto mb-3"
+                />
+                <h4 class="font-semibold">Oluwasgun Daniel</h4>
+                <p class="text-gray-600 text-sm">Tech Lead</p>
+              </div>
+              <div class="text-center">
+                <img
+                  src="images/null.png"
+                  alt="Team Member"
+                  class="w-24 h-24 rounded-full mx-auto mb-3"
+                />
+                <h4 class="font-semibold">Owoeye Itunnu</h4>
+                <p class="text-gray-600 text-sm">Customer Support</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-3">Our Achievements</h3>
+            <div class="flex flex-wrap justify-between items-center">
+              <div class="text-center p-4">
+                <div class="text-3xl font-bold text-red-600">10K+</div>
+                <div class="text-gray-600">Happy Customers</div>
+              </div>
+              <div class="text-center p-4">
+                <div class="text-3xl font-bold text-red-600">24/7</div>
+                <div class="text-gray-600">Customer Support</div>
+              </div>
+              <div class="text-center p-4">
+                <div class="text-3xl font-bold text-red-600">100%</div>
+                <div class="text-gray-600">Secure Payments</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Section -->
+      <section id="report" class="hidden fade-in">
+        <div class="bg-white rounded-xl shadow-md p-8">
+          <h2 class="text-3xl font-bold mb-6 text-red-600">Report an Issue</h2>
+
+          <div class="mb-8">
+            <p class="text-gray-700 mb-4">
+              We value your feedback and are committed to improving your
+              shopping experience. Please use this form to report any issues
+              you've encountered or to share suggestions.
+            </p>
+
+            <form id="reportForm" class="space-y-4">
+              <div>
+                <label
+                  for="reportType"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Issue Type</label
+                >
+                <select
+                  id="reportType"
+                  class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                >
+                  <option value="">Select an issue type</option>
+                  <option value="order">Order Problem</option>
+                  <option value="payment">Payment Issue</option>
+                  <option value="delivery">Delivery Problem</option>
+                  <option value="product">Product Issue</option>
+                  <option value="website">Website Problem</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="orderId"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Order ID (if applicable)</label
+                >
+                <input
+                  type="text"
+                  id="orderId"
+                  class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                  placeholder="e.g. ORD-123456"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block text-gray-700 font-medium mb-2"
+                  >Your Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+
+              <div>
+                <label
+                  for="description"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Description</label
+                >
+                <textarea
+                  id="description"
+                  rows="5"
+                  class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                  placeholder="Please describe your issue in detail..."
+                  required
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="rounded text-red-600 focus:ring-red-500"
+                    required
+                  />
+                  <span class="ml-2 text-gray-700"
+                    >I confirm that the information provided is accurate</span
+                  >
+                </label>
+              </div>
+
+              <div class="pt-4">
+                <button
+                  type="submit"
+                  class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300 w-full"
+                >
+                  Submit Report
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-indigo-50 rounded-lg p-6">
+            <h3 class="text-xl font-semibold mb-3 text-red-600">
+              Need Immediate Help?
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-medium mb-2">Customer Support</h4>
+                <p class="text-gray-700 mb-1">
+                  <i class="fas fa-phone-alt mr-2 text-red-600"></i>
+                  +2349151168843
+                </p>
+                <p class="text-gray-700">
+                  <i class="fas fa-envelope mr-2 text-red-600"></i>
+                  support@kumarketplace.com
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium mb-2">Live Chat</h4>
+                <p class="text-gray-700 mb-3">
+                  Available 24/7 through our mobile app coming soon
+                </p>
+                <button
+                  class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition duration-300"
+                >
+                  Start Live Chat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Section -->
+      <section
+        id="cart"
+        class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex justify-end"
+      >
+        <div class="bg-white w-full max-w-md h-full overflow-y-auto">
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-2xl font-bold">Your Cart</h2>
+              <button
+                onclick="hideCart()"
+                class="text-gray-500 hover:text-gray-700"
+              >
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+
+            <div id="cartItems" class="space-y-4 mb-6">
+              <!-- Cart items will be added here dynamically -->
+              <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+            </div>
+
+            <div class="border-t pt-4">
+              <div class="flex justify-between mb-2">
+                <span class="text-gray-600">Subtotal</span>
+                <span class="font-semibold">₦0.00</span>
+              </div>
+              <div class="flex justify-between mb-2">
+                <span class="text-gray-600">Shipping</span>
+                <span class="font-semibold">Free</span>
+              </div>
+              <div class="flex justify-between text-lg font-bold mb-4">
+                <span>Total</span>
+                <span>$0.00</span>
+              </div>
+
+              <button
+                class="bg-red-600 text-white w-full py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300"
+              >
+                <a href="checkout.html">Proceed to Checkout</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="checkout" style="display: none">
+        <h2>Checkout</h2>
+        <form id="checkoutForm">
+          <input type="text" placeholder="Cardholder Name" required /><br />
+          <input type="text" placeholder="Card Number" required /><br />
+          <input type="text" placeholder="Expiry Date (MM/YY)" required /><br />
+          <input type="text" placeholder="CVV" required /><br />
+          <input type="text" placeholder="Delivery Address" required /><br />
+          <button type="submit">Place Order</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div
+      id="authModal"
+      class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center"
+    >
+      <div class="bg-white rounded-xl shadow-xl w-full max-w-md">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold" id="authModalTitle">Login</h2>
+            <button
+              onclick="hideAuthModal()"
+              class="text-gray-500 hover:text-gray-700"
+            >
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label
+                for="loginRole"
+                class="block text-gray-700 font-medium mb-2"
+                >Login as</label
+              >
+              <select
+                id="loginRole"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                required
+              >
+                <option value="user">User</option>
+                <option value="seller">Seller</option>
+                <a href="seller.html">Seller</a>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="loginEmail"
+                class="block text-gray-700 font-medium mb-2"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="loginEmail"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="loginPassword"
+                class="block text-gray-700 font-medium mb-2"
+                >Password</label
+              >
+              <input
+                type="password"
+                id="loginPassword"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="flex justify-between items-center">
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  class="rounded text-red-600 focus:ring-red-500"
+                />
+                <span class="ml-2 text-gray-700">Remember me</span>
+              </label>
+              <a href="#" class="text-red-600 hover:text-red-800 text-sm"
+                >Forgot password?</a
+              >
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="bg-red-600 text-white w-full py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300"
+              >
+                Login
+              </button>
+            </div>
+
+            <div class="text-center text-gray-600">
+              Don't have an account?
+              <a
+                href="#"
+                class="text-red-600 hover:text-red-800 font-medium"
+                onclick="showSignupForm()"
+                >Sign up</a
+              >
+            </div>
+          </form>
+
+          <!-- Signup Form -->
+          <form id="signupForm" class="hidden space-y-4">
+            <div>
+              <label
+                for="signupRole"
+                class="block text-gray-700 font-medium mb-2"
+                >Sign up as</label
+              >
+              <select
+                id="signupRole"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                required
+              >
+                <option value="user">User</option>
+                <option value="seller">Seller</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="signupName"
+                class="block text-gray-700 font-medium mb-2"
+                >Full Name</label
+              >
+              <input
+                type="text"
+                id="signupName"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="signupEmail"
+                class="block text-gray-700 font-medium mb-2"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="signupEmail"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="signupPassword"
+                class="block text-gray-700 font-medium mb-2"
+                >Password</label
+              >
+              <input
+                type="password"
+                id="signupPassword"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="signupConfirmPassword"
+                class="block text-gray-700 font-medium mb-2"
+                >Confirm Password</label
+              >
+              <input
+                type="password"
+                id="signupConfirmPassword"
+                class="w-full border rounded px-4 py-2 form-input focus:outline-none focus:border-red-500"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  class="rounded text-red-600 focus:ring-red-500"
+                  required
+                />
+                <span class="ml-2 text-gray-700"
+                  >I agree to the
+                  <a href="#" class="text-red-600 hover:text-red-800"
+                    >Terms of Service</a
+                  >
+                  and
+                  <a href="#" class="text-red-600 hover:text-red-800"
+                    >Privacy Policy</a
+                  ></span
+                >
+              </label>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="bg-red-600 text-white w-full py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300"
+              >
+                Create Account
+              </button>
+            </div>
+
+            <div class="text-center text-gray-600">
+              Already have an account?
+              <a
+                href="#"
+                class="text-red-600 hover:text-red-800 font-medium"
+                onclick="showLoginForm()"
+                >Login</a
+              >
+            </div>
+          </form>
+
+          <div class="mt-6">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white text-gray-500"
+                  >Or continue with</span
+                >
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <button
+                class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <i class="fab fa-google text-red-500 mr-2"></i> Google
+              </button>
+              <button
+                class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <i class="fab fa-facebook-f text-blue-600 mr-2"></i> Facebook
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <img
+                src="images/download.jpg"
+                alt="logo"
+                style="height: 50px"
+                style="width: 50px"
+              />
+              <span class="text-2xl font-bold text-white">KU MarketPlace</span>
+            </div>
+            <p class="text-gray-400 mb-4">
+              Your one-stop destination for all your shopping needs. Quality
+              products, fast delivery, and excellent customer service.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Shop</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >All Products</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Featured</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >New Arrivals</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Deals & Offers</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Gift Cards</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Contact Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">FAQs</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Shipping Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Returns & Refunds</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white"
+                  >Track Order</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+            <p class="text-gray-400 mb-4">
+              Subscribe to our newsletter for the latest updates, exclusive
+              offers, and more.
+            </p>
+            <form class="flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="px-4 py-2 w-full rounded-l focus:outline-none text-gray-900"
+              />
+              <button
+                type="submit"
+                class="bg-red-600 text-white px-4 py-2 rounded-r hover:bg-red-700"
+              >
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 mb-4 md:mb-0">
+            &copy; 2025 KU MarketPlace. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Navigation functions
+      function showHome() {
+        hideAllSections();
+        document.getElementById("home").classList.remove("hidden");
+        updateActiveNav("home");
+        toggleMobileMenu(false);
+      }
+
+      function showProducts() {
+        hideAllSections();
+        document.getElementById("products").classList.remove("hidden");
+        updateActiveNav("products");
+        toggleMobileMenu(false);
+      }
+
+      function showAbout() {
+        hideAllSections();
+        document.getElementById("about").classList.remove("hidden");
+        updateActiveNav("about");
+        toggleMobileMenu(false);
+      }
+
+      function showReport() {
+        hideAllSections();
+        document.getElementById("report").classList.remove("hidden");
+        updateActiveNav("report");
+        toggleMobileMenu(false);
+      }
+
+      function hideAllSections() {
+        document.getElementById("home").classList.add("hidden");
+        document.getElementById("products").classList.add("hidden");
+        document.getElementById("about").classList.add("hidden");
+        document.getElementById("report").classList.add("hidden");
+      }
+
+      function updateActiveNav(section) {
+        const navLinks = document.querySelectorAll(".nav-link");
+        navLinks.forEach((link) => {
+          if (link.getAttribute("onclick").includes(section)) {
+            link.classList.add("text-red-600");
+            link.classList.remove("text-gray-700");
+          } else {
+            link.classList.remove("text-red-600");
+            link.classList.add("text-gray-700");
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      function toggleMobileMenu(show = null) {
+        const menu = document.getElementById("mobileMenu");
+        if (show === null) {
+          menu.classList.toggle("hidden");
+        } else if (show) {
+          menu.classList.remove("hidden");
+        } else {
+          menu.classList.add("hidden");
+        }
+      }
+
+      // Cart functions
+      let cartItems = [];
+      let cartTotal = 0;
+
+      function showCart() {
+        document.getElementById("cart").classList.remove("hidden");
+        updateCartDisplay();
+      }
+
+      function hideCart() {
+        document.getElementById("cart").classList.add("hidden");
+      }
+
+      function addToCart() {
+        // In a real app, you would add specific product details
+        cartItems.push({
+          name: "Bluetooth Speaker",
+          price: 95,
+          quantity: 1,
+          image: "images/Speaker.jpeg",
+        });
+
+        cartTotal += 99.99;
+        updateCartCount();
+        updateCartDisplay();
+
+        // Show a notification
+        showNotification("Product added to cart!");
+      }
+
+      function updateCartCount() {
+        const countElements = document.querySelectorAll(".cart-count");
+        countElements.forEach((el) => {
+          el.textContent = cartItems.length;
+          if (cartItems.length > 0) {
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        });
+      }
+
+      function updateCartDisplay() {
+        const cartItemsContainer = document.getElementById("cartItems");
+
+        if (cartItems.length === 0) {
+          cartItemsContainer.innerHTML =
+            '<p class="text-gray-500 text-center py-8">Your cart is empty</p>';
+          return;
+        }
+
+        let html = "";
+        cartItems.forEach((item, index) => {
+          html += `
+                <div class="flex items-center border-b pb-4">
+                    <img src="${item.image}" alt="${
+            item.name
+          }" class="w-16 h-16 object-cover rounded">
+                    <div class="ml-4 flex-1">
+                        <h4 class="font-medium">${item.name}</h4>
+                        <p class="text-gray-600">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center">
+                        <button class="text-gray-500 hover:text-indigo-600" onclick="updateQuantity(${index}, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button class="text-gray-500 hover:text-indigo-600" onclick="updateQuantity(${index}, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="ml-4 text-red-500 hover:text-red-700" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+        });
+
+        cartItemsContainer.innerHTML = html;
+
+        // Update totals
+        const subtotal = cartItems.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        document.querySelector(
+          "#cart .border-t div:nth-child(1) span:nth-child(2)"
+        ).textContent = `$${subtotal.toFixed(2)}`;
+        document.querySelector(
+          "#cart .border-t div:nth-child(3) span:nth-child(2)"
+        ).textContent = `$${subtotal.toFixed(2)}`;
+      }
+
+      function updateQuantity(index, change) {
+        const newQuantity = cartItems[index].quantity + change;
+
+        if (newQuantity < 1) {
+          removeFromCart(index);
+          return;
+        }
+
+        // Update the quantity and recalculate total
+        const priceChange =
+          (newQuantity - cartItems[index].quantity) * cartItems[index].price;
+        cartItems[index].quantity = newQuantity;
+        cartTotal += priceChange;
+
+        updateCartDisplay();
+      }
+
+      function removeFromCart(index) {
+        // Subtract the item's total from cart total
+        cartTotal -= cartItems[index].price * cartItems[index].quantity;
+
+        // Remove the item from the array
+        cartItems.splice(index, 1);
+
+        updateCartCount();
+        updateCartDisplay();
+      }
+
+      // Authentication modal functions
+      function showAuthModal() {
+        document.getElementById("authModal").classList.remove("hidden");
+        showLoginForm();
+      }
+
+      function hideAuthModal() {
+        document.getElementById("authModal").classList.add("hidden");
+      }
+
+      function showLoginForm() {
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("signupForm").classList.add("hidden");
+        document.getElementById("authModalTitle").textContent = "Login";
+      }
+
+      function showSignupForm() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("signupForm").classList.remove("hidden");
+        document.getElementById("authModalTitle").textContent = "Sign Up";
+      }
+
+      // Form submissions
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          // In a real app, you would validate and send to server
+          const email = document.getElementById("loginEmail").value;
+          showNotification(`Welcome back! Logged in as ${email}`);
+          hideAuthModal();
+          document.getElementById("authBtn").textContent = "My Account";
+        });
+
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          // In a real app, you would validate and send to server
+          const email = document.getElementById("signupEmail").value;
+          showNotification(
+            `Account created for ${email}! Please check your email to verify.`
+          );
+          hideAuthModal();
+          document.getElementById("authBtn").textContent = "My Account";
+        });
+
+      document
+        .getElementById("reportForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          showNotification(
+            "Thank you for your report! We will get back to you soon."
+          );
+          // Reset form
+          e.target.reset();
+        });
+
+      // Notification function
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.className =
+          "fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center animate-fade-in";
+        notification.innerHTML = `
+                <i class="fas fa-check-circle mr-2"></i>
+                <span>${message}</span>
+            `;
+
+        document.body.appendChild(notification);
+
+        // Remove after 3 seconds
+        setTimeout(() => {
+          notification.classList.remove("animate-fade-in");
+          notification.classList.add("animate-fade-out");
+          setTimeout(() => {
+            notification.remove();
+          }, 300);
+        }, 3000);
+      }
+
+      // Initialize
+      updateCartCount();
+    </script>
+  </body>
+</html>
